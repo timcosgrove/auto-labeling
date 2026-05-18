@@ -2,7 +2,7 @@ import { LoggingLevel, Logger } from '../src/logger';
 
 describe(Logger.name, (): void => {
   let logger: Logger;
-  let consoleLogSpy: jest.SpyInstance<void, [any?, ...any[]]>;
+  let consoleLogSpy: ReturnType<typeof jest.spyOn>;
 
   beforeAll((): void => {
     consoleLogSpy = jest.spyOn(console, 'log').mockImplementation();

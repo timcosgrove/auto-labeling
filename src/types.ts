@@ -4,7 +4,6 @@ export type Label = {
 };
 
 export type IssueEvent = {
-  // Copied from `IssuesListEventsResponseData`
   id: number;
   node_id: string;
   url: string;
@@ -13,7 +12,7 @@ export type IssueEvent = {
     id: number;
     node_id: string;
     avatar_url: string;
-    gravatar_id: string;
+    gravatar_id: string | null;
     url: string;
     html_url: string;
     followers_url: string;
@@ -29,10 +28,9 @@ export type IssueEvent = {
     site_admin: boolean;
   };
   event: string;
-  commit_id: string;
-  commit_url: string;
+  commit_id: string | null;
+  commit_url: string | null;
   created_at: string;
-  // Add a new field
   label?: {
     name: string;
     color: string;
